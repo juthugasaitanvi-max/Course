@@ -49,25 +49,43 @@
 # Push your completed code to a public GitHub repository and paste the repo link in the box below. Make sure your repo is public and your code runs correctly before submitting.
 
 
-player_number=int(input("Guess a number from 1 to 50"))
-total_hearts=5
-secret=25
+import random
 
-while total_hearts False:
-    print("You lose")
+secret = 28
+attempts = 5
+won = False
 
-if player_number >secret:
-    print("Ice cold!")
-elif player_number <secret:
-    print("Cold!")
-elif player_number  >secret:
-    print("Warm")
-else:
-    print("Hot")
+print("Welcome to the Secret Number Game!")
+print("I have picked a number between 1 and 50.")
+print("You have 5 attempts to guess it.")
 
-wrong_ans=total_hearts-1
+while attempts > 0 and not won:
+    guess = int(input("\nEnter your guess: "))
+    attempts -= 1
 
-for wrong_ans in range(1,5):
-    print("Wrong , 4 hearts left ")
-for wrong_ans in range(1,4):
-    print("Wrong, 3 hearts left")
+    if guess == secret:
+        print("Congratulations! You guessed the secret number!")
+        won = True
+
+    else:
+        difference = abs(secret - guess)
+
+        if difference > 20:
+            print("Ice cold!")
+        elif difference > 10:
+            print("Cold!")
+        elif difference > 5:
+            print("Warm!")
+        else:
+            print("Hot!")
+
+        print("Remaining lives: ", end="")
+
+        for i in range(attempts):
+            print("", end="")
+
+        print()
+
+if not won:
+    print("\n Game Over! You ran out of attempts.")
+    print("The secret number was:", secret)
